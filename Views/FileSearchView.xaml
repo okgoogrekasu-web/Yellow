@@ -1,0 +1,153 @@
+<UserControl x:Class="Yellow.Views.FileSearchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:Yellow.ViewModels"
+             xmlns:helpers="clr-namespace:Yellow.Helpers"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewmodels:FileSearchViewModel}">
+    <UserControl.Resources>
+        <helpers:BooleanToTypeConverter x:Key="BooleanToTypeConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 検索ワード入力エリア -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" 
+                           Text="検索ワード:"
+                           Style="{StaticResource LabelTextBlock}"
+                           Margin="0,0,8,0"/>
+                
+                <TextBox Grid.Column="1" 
+                         Text="{Binding SearchWord, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}"
+                         KeyDown="SearchWordTextBox_KeyDown"
+                         VerticalContentAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- ナビゲーションボタンエリア -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="戻る"
+                        Command="{Binding GoBackCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        MinWidth="70"
+                        Margin="0,0,6,0"
+                        IsEnabled="{Binding CanGoBack}"/>
+                
+                <Button Content="進む"
+                        Command="{Binding GoForwardCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        MinWidth="70"
+                        Margin="0,0,6,0"
+                        IsEnabled="{Binding CanGoForward}"/>
+                
+                <Button Content="上へ"
+                        Command="{Binding GoUpCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        MinWidth="70"
+                        Margin="0,0,12,0"/>
+                
+                <Button Content="検索実行"
+                        Command="{Binding SearchCommand}"
+                        Style="{StaticResource ModernButton}"
+                        MinWidth="90"
+                        Margin="0,0,6,0"/>
+                
+                <Button Content="基礎図面取得"
+                        Click="FoundationDrawingsButton_Click"
+                        Style="{StaticResource AccentButton}"
+                        MinWidth="120"/>
+            </StackPanel>
+        </Border>
+
+        <!-- プログレスバー -->
+        <ProgressBar Grid.Row="2" 
+                     Value="{Binding SearchProgress}"
+                     Maximum="100"
+                     Style="{StaticResource ModernProgressBar}"
+                     Margin="0,0,0,8"
+                     Visibility="{Binding IsSearching, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+        <!-- 検索結果表示 -->
+        <Border Grid.Row="3"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="0">
+            <DataGrid ItemsSource="{Binding SearchResults}"
+                      SelectedItem="{Binding SelectedItem}"
+                      Style="{StaticResource ModernDataGrid}"
+                      MouseDoubleClick="DataGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="名前" 
+                                        Binding="{Binding Name}" 
+                                        Width="*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="サイズ" 
+                                        Binding="{Binding SizeDisplay}" 
+                                        Width="120">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="更新日時" 
+                                        Binding="{Binding LastWriteTimeDisplay}" 
+                                        Width="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="種類" 
+                                        Binding="{Binding IsDirectory, Converter={StaticResource BooleanToTypeConverter}}" 
+                                        Width="100">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- ステータスバー -->
+        <Border Grid.Row="4"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,1,0,0"
+                Padding="12,6">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Style="{StaticResource StatusTextBlock}"
+                       Margin="0"/>
+        </Border>
+    </Grid>
+</UserControl>
+

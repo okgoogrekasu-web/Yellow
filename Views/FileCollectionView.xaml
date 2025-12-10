@@ -1,0 +1,97 @@
+<UserControl x:Class="Yellow.Views.FileCollectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:Yellow.ViewModels"
+             xmlns:helpers="clr-namespace:Yellow.Helpers"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewmodels:FileCollectionViewModel}">
+    <UserControl.Resources>
+        <helpers:BooleanToTypeConverter x:Key="BooleanToTypeConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ボタンエリア -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <Button Content="基礎図面取得"
+                    Command="{Binding CollectFoundationDrawingsCommand}"
+                    Style="{StaticResource AccentButton}"
+                    MinWidth="120"/>
+        </Border>
+
+        <!-- プログレスバー -->
+        <ProgressBar Grid.Row="1" 
+                     Value="{Binding CollectionProgress}"
+                     Maximum="100"
+                     Style="{StaticResource ModernProgressBar}"
+                     Margin="0,0,0,8"
+                     Visibility="{Binding IsCollecting, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+        <!-- 収集結果表示 -->
+        <Border Grid.Row="2"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="0">
+            <DataGrid ItemsSource="{Binding CollectedFiles}"
+                      SelectedItem="{Binding SelectedItem}"
+                      Style="{StaticResource ModernDataGrid}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ファイル名" 
+                                        Binding="{Binding Name}" 
+                                        Width="*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="パス" 
+                                        Binding="{Binding FullPath}" 
+                                        Width="2*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="サイズ" 
+                                        Binding="{Binding SizeDisplay}" 
+                                        Width="120">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="更新日時" 
+                                        Binding="{Binding LastWriteTimeDisplay}" 
+                                        Width="200">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridColumnHeader}"/>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- ステータスバー -->
+        <Border Grid.Row="3"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,1,0,0"
+                Padding="12,6">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Style="{StaticResource StatusTextBlock}"
+                       Margin="0"/>
+        </Border>
+    </Grid>
+</UserControl>
+

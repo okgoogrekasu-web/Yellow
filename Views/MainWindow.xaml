@@ -4,35 +4,90 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewmodels="clr-namespace:Yellow.ViewModels"
+        xmlns:views="clr-namespace:Yellow.Views"
         mc:Ignorable="d"
-        Title="Yellow - 業務用マルチ用途アプリ" Height="600" Width="900"
-        WindowStartupLocation="CenterScreen">
-    <Window.DataContext>
-        <viewmodels:MainViewModel />
-    </Window.DataContext>
+        Title="Yellow - 業務用マルチ用途アプリ" Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundColor}">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
-        <!-- メニューバー -->
-        <Menu Grid.Row="0">
-            <MenuItem Header="ファイル">
-                <MenuItem Header="終了" Command="{Binding ExitCommand}"/>
-            </MenuItem>
-            <MenuItem Header="ヘルプ">
-                <MenuItem Header="バージョン情報"/>
-            </MenuItem>
-        </Menu>
+        <!-- ヘッダー -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="12,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0"
+                           Text="Yellow"
+                           FontSize="16"
+                           FontWeight="Normal"
+                           Foreground="{StaticResource TextPrimaryColor}"
+                           VerticalAlignment="Center"/>
+                
+                <Menu Grid.Column="1" 
+                      Background="Transparent"
+                      FontSize="13">
+                    <MenuItem Header="ファイル" Foreground="{StaticResource TextPrimaryColor}">
+                        <MenuItem Header="終了" Command="{Binding ExitCommand}"/>
+                    </MenuItem>
+                    <MenuItem Header="設定" Foreground="{StaticResource TextPrimaryColor}">
+                        <MenuItem Header="パスの設定" Command="{Binding OpenSettingsCommand}"/>
+                    </MenuItem>
+                    <MenuItem Header="作業進捗" Foreground="{StaticResource TextPrimaryColor}">
+                        <MenuItem Header="進捗管理" Command="{Binding OpenProgressWindowCommand}"/>
+                    </MenuItem>
+                    <MenuItem Header="ヘルプ" Foreground="{StaticResource TextPrimaryColor}">
+                        <MenuItem Header="バージョン情報"/>
+                    </MenuItem>
+                </Menu>
+            </Grid>
+        </Border>
+        
+        <!-- タブナビゲーション -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="12,8"
+                MinHeight="50">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="ファイル検索"
+                        Command="{Binding ShowFileSearchViewCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Padding="16,8"
+                        MinWidth="120"
+                        Margin="0,0,6,0"/>
+                
+                <Button Content="エクセル操作"
+                        Command="{Binding ShowExcelViewCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Padding="16,8"
+                        MinWidth="120"
+                        Margin="0,0,6,0"/>
+
+                <Button Content="データ更新"
+                        Command="{Binding RefreshExcelCacheAsyncCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Padding="16,8"
+                        MinWidth="120"
+                        ToolTip="共有のExcelをローカルキャッシュにコピーしてマクロなしで読み込みます"/>
+            </StackPanel>
+        </Border>
         
         <!-- メインコンテンツ -->
-        <Grid Grid.Row="1" Margin="10">
-            <TextBlock Text="Yellow - 業務用マルチ用途アプリケーション" 
-                       FontSize="18" 
-                       HorizontalAlignment="Center" 
-                       VerticalAlignment="Center"/>
-        </Grid>
+        <ContentControl Grid.Row="2" 
+                        Content="{Binding CurrentView}"/>
     </Grid>
 </Window>
 

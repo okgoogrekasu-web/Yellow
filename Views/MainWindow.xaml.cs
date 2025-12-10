@@ -11,6 +11,8 @@ namespace Yellow.Views
         public MainWindow()
         {
             InitializeComponent();
+            // メニューのコマンド用にMainViewModelを設定
+            DataContext = new MainViewModel();
         }
     }
 }

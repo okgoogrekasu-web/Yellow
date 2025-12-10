@@ -1,0 +1,177 @@
+<Window x:Class="Yellow.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:Yellow.ViewModels"
+        mc:Ignorable="d"
+        Title="設定" Height="450" Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundColor}">
+    <Window.DataContext>
+        <viewmodels:SettingsViewModel />
+    </Window.DataContext>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 検索パス設定 -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0"
+                           Text="検索パス"
+                           FontSize="13"
+                           FontWeight="Normal"
+                           Foreground="{StaticResource TextPrimaryColor}"
+                           Margin="0,0,0,8"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0"
+                             Text="{Binding SearchPath, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}"
+                             IsReadOnly="True"
+                             Margin="0,0,10,0"
+                             VerticalContentAlignment="Center"/>
+                    
+                    <Button Grid.Column="1"
+                            Content="参照"
+                            Command="{Binding SelectSearchPathCommand}"
+                            Style="{StaticResource ModernButton}"
+                            MinWidth="80"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- エクセルデータパス設定 -->
+        <Border Grid.Row="1"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0"
+                           Text="エクセルデータファイル"
+                           FontSize="13"
+                           FontWeight="Normal"
+                           Foreground="{StaticResource TextPrimaryColor}"
+                           Margin="0,0,0,8"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0"
+                             Text="{Binding ExcelDataPath, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}"
+                             IsReadOnly="True"
+                             Margin="0,0,10,0"
+                             VerticalContentAlignment="Center"/>
+                    
+                    <Button Grid.Column="1"
+                            Content="参照"
+                            Command="{Binding SelectExcelDataPathCommand}"
+                            Style="{StaticResource ModernButton}"
+                            MinWidth="80"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- 保管先パス設定 -->
+        <Border Grid.Row="2"
+                Background="{StaticResource SurfaceColor}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0"
+                           Text="基礎図面の保管先"
+                           FontSize="13"
+                           FontWeight="Normal"
+                           Foreground="{StaticResource TextPrimaryColor}"
+                           Margin="0,0,0,8"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0"
+                             Text="{Binding FoundationDrawingsSavePath, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}"
+                             IsReadOnly="True"
+                             Margin="0,0,10,0"
+                             VerticalContentAlignment="Center"/>
+                    
+                    <Button Grid.Column="1"
+                            Content="参照"
+                            Command="{Binding SelectSavePathCommand}"
+                            Style="{StaticResource ModernButton}"
+                            MinWidth="80"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- 説明テキスト -->
+        <TextBlock Grid.Row="3"
+                   Text="※ 保管先が存在しない場合は自動的に作成されます。"
+                   FontSize="12"
+                   Foreground="{StaticResource TextSecondaryColor}"
+                   Margin="0,0,0,12"/>
+
+        <!-- ボタンエリア -->
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="保存"
+                    Command="{Binding SaveCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource ModernButton}"
+                    MinWidth="90"
+                    Margin="0,0,8,0"/>
+            
+            <Button Content="キャンセル"
+                    Command="{Binding CancelCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource SecondaryButton}"
+                    MinWidth="90"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
